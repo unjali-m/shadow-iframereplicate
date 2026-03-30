@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Iframe</title>
+</head>
+<body>
+
+<div class="iframe-parent slds-card">
+  <iframe id="innerFrame" title="accessibility title"></iframe>
+</div>
+
+<script>
+  const innerFrame = document.getElementById("innerFrame");
+  const doc = innerFrame.contentDocument;
+
+  doc.open();
+  doc.write(`
+    <html>
+      <body>
+        <sb-page-container></sb-page-container>
+
+        <script>
+          const host1 = document.querySelector("sb-page-container");
+          const shadow1 = host1.attachShadow({ mode: "open" });
+
+          shadow1.innerHTML = '<sb-line-editor></sb-line-editor>';
+
+          const host2 = shadow1.querySelector("sb-line-editor");
+          const shadow2 = host2.attachShadow({ mode: "open" });
+
+          shadow2.innerHTML = '<sb-le-group-layout></sb-le-group-layout>';
+
+          const host3 = shadow2.querySelector("sb-le-group-layout");
+          const shadow3 = host3.attachShadow({ mode: "open" });
+
+          shadow3.innerHTML = '<sb-le-group></sb-le-group>';
+
+          const host4 = shadow3.querySelector("sb-le-group");
+          const shadow4 = host4.attachShadow({ mode: "open" });
+
+          shadow4.innerHTML = '<sb-tabs></sb-tabs>';
+
+          const host5 = shadow4.querySelector("sb-tabs");
+          const shadow5 = host5.attachShadow({ mode: "open" });
+
+          shadow5.innerHTML = \`
+            <div index="4">
+              <div>
+                <span class="pencil-icon">✏️ Edit</span>
+              </div>
+            </div>
+          \`;
+        <\/script>
+      </body>
+    </html>
+  `);
+  doc.close();
+</script>
+
+</body>
+</html>
